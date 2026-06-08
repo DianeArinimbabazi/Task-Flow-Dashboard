@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TaskFlow Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="brand">Task<span>Flow</span></div>
+
+  <!-- Milestone 1 & 4: Search + Filter -->
+  <div class="search-wrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search tasks…" />
+  </div>
+
+  <select id="categoryFilter">
+    <option value="">All categories</option>
+    <option value="Design">Design</option>
+    <option value="Dev">Dev</option>
+    <option value="Marketing">Marketing</option>
+    <option value="Research">Research</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <!-- Real-time analytics pill -->
+  <div class="analytics-pill">
+    <div class="stat"><span class="dot dot-todo"></span><span id="countTodo">0</span> to do</div>
+    <div class="stat"><span class="dot dot-prog"></span><span id="countProg">0</span> in progress</div>
+    <div class="stat"><span class="dot dot-done"></span><span id="countDone">0</span> done</div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <!-- Milestone 1: Theme Toggle -->
+  <div class="theme-toggle">
+    <span>Light</span>
+    <div class="toggle-track" id="themeToggle" title="Toggle dark mode">
+      <div class="toggle-thumb"></div>
+    </div>
+    <span>Dark</span>
+  </div>
+
+  <!-- Milestone 2: Add Task -->
+  <button class="btn-add" id="openModal">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+    New Task
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     BOARD (Milestone 3: Event Delegation here)
+═══════════════════════════════════════════ -->
+<main class="board-wrapper" id="boardWrapper">
+
+  <!-- TO DO -->
+  <section class="column" id="col-todo" data-col="todo">
+    <div class="col-header">
+      <div class="col-title">
+        <span class="col-stripe" style="background:var(--col-todo)"></span>
+        To Do
+      </div>
+      <span class="col-count" id="badge-todo">0</span>
+    </div>
+    <div class="col-body" id="list-todo"></div>
+  </section>
+
+  <!-- IN PROGRESS -->
+  <section class="column" id="col-prog" data-col="prog">
+    <div class="col-header">
+      <div class="col-title">
+        <span class="col-stripe" style="background:var(--col-prog)"></span>
+        In Progress
+      </div>
+      <span class="col-count" id="badge-prog">0</span>
+    </div>
+    <div class="col-body" id="list-prog"></div>
+  </section>
+
+  <!-- DONE -->
+  <section class="column" id="col-done" data-col="done">
+    <div class="col-header">
+      <div class="col-title">
+        <span class="col-stripe" style="background:var(--col-done)"></span>
+        Done
+      </div>
+      <span class="col-count" id="badge-done">0</span>
+    </div>
+    <div class="col-body" id="list-done"></div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════
+     MODAL (Milestone 2)
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">New Task</h2>
+      <button class="btn-close" id="closeModal" aria-label="Close">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="taskTitle">Title *</label>
+      <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="80" />
+    </div>
+
+    <div class="field">
+      <label for="taskDesc">Description</label>
+      <textarea id="taskDesc" placeholder="Optional details…"></textarea>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="taskPriority">Priority</label>
+        <select id="taskPriority">
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="taskCategory">Category</label>
+        <select id="taskCategory">
+          <option value="Dev">Dev</option>
+          <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Research">Research</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="taskDue">Due Date</label>
+      <input type="date" id="taskDue" />
+    </div>
+
+    <button class="btn-submit" id="submitTask">Create Task</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
